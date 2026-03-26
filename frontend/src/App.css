@@ -1,0 +1,861 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #e9f5e9 0%, #d6efe0 100%);
+  min-height: 100vh;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #f7fbf6 0%, #eef7ed 100%);
+}
+
+/* ========== LANGUAGE SELECTOR ========== */
+.lang-select {
+  padding: 8px 12px;
+  border: 2px solid #4caf50;
+  border-radius: 5px;
+  font-size: 14px;
+  background: white;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lang-select:hover {
+  border-color: #2e7d32;
+  background: #f0f8f0;
+}
+
+.language-selector-top {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+/* ========== AUTH SECTION ========== */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #9adf9a 0%, #6bbf59 100%);
+  padding: 20px;
+  position: relative;
+}
+
+.auth-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 400px;
+  padding: 40px;
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.logo {
+  font-size: 36px;
+  font-weight: bold;
+  color: #2e7d32;
+  text-align: center;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+.auth-form h2 {
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 24px;
+}
+
+.auth-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth-form input {
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.auth-form input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+}
+
+.auth-form button {
+  padding: 12px;
+  background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.auth-form button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.auth-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-form p {
+  text-align: center;
+  color: #666;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.auth-form p span {
+  color: #667eea;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.auth-form p span:hover {
+  color: #764ba2;
+}
+
+.error-msg {
+  background: #fee;
+  color: #c33;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  border-left: 4px solid #c33;
+}
+
+/* ========== HEADER ========== */
+.header {
+  background: linear-gradient(135deg, #6bbf59 0%, #2e7d32 100%);
+  color: white;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.header h1 {
+  font-size: 32px;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header-right span {
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+.header-right button {
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: white;
+  color: #667eea;
+}
+
+/* ========== TABS ========== */
+.tabs {
+  display: flex;
+  gap: 10px;
+  padding: 20px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 12px 25px;
+  border: 2px solid #e0e0e0;
+  background: white;
+  color: #666;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.tab:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+  color: white;
+  border-color: transparent;
+}
+
+/* ========== MAIN CONTENT ========== */
+.main-content {
+  flex: 1;
+  padding: 30px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.tab-content {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* ========== TAB CONTENT ========== */
+.tab-content {
+  animation: fadeIn 0.4s ease-out;
+  background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  border: 2px solid rgba(76, 175, 80, 0.1);
+}
+
+.tab-content h2 {
+  color: #2e7d32;
+  margin-bottom: 28px;
+  font-size: 32px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 3px solid #4caf50;
+  padding-bottom: 15px;
+}
+
+/* ========== INPUT STYLING ========== */
+.tab-content input[type="text"],
+.tab-content input[type="email"],
+.tab-content input[type="password"],
+.tab-content input[type="password"],
+.tab-content input[type="file"] {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #d0d0d0;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background: white;
+  margin-bottom: 16px;
+  font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
+}
+
+.tab-content input[type="text"]:focus,
+.tab-content input[type="email"]:focus,
+.tab-content input[type="password"]:focus,
+.tab-content input[type="file"]:focus {
+  outline: none;
+  border-color: #4caf50;
+  box-shadow: 0 0 15px rgba(76, 175, 80, 0.3);
+  background: #f9fdf7;
+}
+
+.tab-content input[type="text"]::placeholder {
+  color: #999;
+  font-weight: 500;
+}
+
+/* ========== SELECT FIELD STYLING ========== */
+.tab-content select {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #d0d0d0;
+  border-radius: 10px;
+  font-size: 15px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 16px;
+  color: #333;
+  font-weight: 500;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234caf50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 42px;
+}
+
+.tab-content select:focus {
+  outline: none;
+  border-color: #4caf50;
+  box-shadow: 0 0 15px rgba(76, 175, 80, 0.3);
+  background-color: #f9fdf7;
+}
+
+/* ========== WEATHER ========== */
+.weather-tab {
+  background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border: 2px solid rgba(76, 175, 80, 0.15);
+}
+
+.weather-tab h2 {
+  color: #2e7d32;
+  font-size: 32px;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.input-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  background: rgba(76, 175, 80, 0.08);
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid #4caf50;
+}
+
+.input-field {
+  flex: 1;
+  min-width: 200px;
+  padding: 14px 16px;
+  border: 2px solid #d0d0d0;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: #4caf50;
+  box-shadow: 0 0 12px rgba(76, 175, 80, 0.25);
+  background: #f9fdf7;
+}
+
+.btn-primary {
+  padding: 14px 36px;
+  background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(76, 175, 80, 0.35);
+  display: inline-block;
+  margin-bottom: 16px;
+  margin-right: 12px;
+  text-align: center;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(76, 175, 80, 0.45);
+  background: linear-gradient(135deg, #6bbf59 0%, #388e3c 100%);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.weather-card {
+  background: linear-gradient(135deg, #6bbf59 0%, #4caf50 50%, #2e7d32 100%);
+  color: white;
+  padding: 28px;
+  border-radius: 14px;
+  margin-top: 25px;
+  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.weather-card h3 {
+  font-size: 28px;
+  margin-bottom: 22px;
+  font-weight: 700;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 12px;
+}
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.weather-item {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 18px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.weather-item:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+}
+
+.label {
+  font-size: 12px;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.value {
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+.description {
+  font-size: 17px;
+  opacity: 0.95;
+  margin-top: 12px;
+  font-weight: 600;
+  padding-top: 12px;
+  border-top: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ========== DISEASE ========== */
+.disease-tab {
+  background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  border: 2px solid rgba(76, 175, 80, 0.1);
+}
+
+.disease-tab h2 {
+  color: #2e7d32;
+  font-size: 32px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 3px solid #4caf50;
+  padding-bottom: 15px;
+}
+
+.form-group {
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.08) 0%, rgba(107, 191, 89, 0.06) 100%);
+  padding: 18px;
+  border-radius: 12px;
+  border-left: 5px solid #4caf50;
+  transition: all 0.3s ease;
+}
+
+.form-group:hover {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.12) 0%, rgba(107, 191, 89, 0.1) 100%);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.1);
+}
+
+.form-group label {
+  display: block;
+  color: #2e7d32;
+  font-weight: 700;
+  margin-bottom: 12px;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.select-field {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #d0d0d0;
+  border-radius: 10px;
+  font-size: 15px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  color: #333;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234caf50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 42px;
+}
+
+.select-field:hover {
+  border-color: #4caf50;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.15);
+}
+
+.select-field:focus {
+  outline: none;
+  border-color: #4caf50;
+  box-shadow: 0 0 15px rgba(76, 175, 80, 0.3);
+  background-color: #f9fdf7;
+}
+
+.disease-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f4f0 100%);
+  color: #2c2c2c;
+  padding: 30px;
+  border-radius: 16px;
+  margin-top: 25px;
+  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.15);
+  border: 2px solid rgba(76, 175, 80, 0.2);
+}
+
+.disease-card h3 {
+  font-size: 26px;
+  margin-bottom: 25px;
+  color: #2e7d32;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 3px solid #4caf50;
+  padding-bottom: 15px;
+}
+
+.disease-card > p {
+  font-size: 16px;
+  margin-bottom: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(76, 175, 80, 0.1);
+}
+
+.disease-card > p strong {
+  color: #2e7d32;
+  font-weight: 700;
+  min-width: 120px;
+}
+
+.disease-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.disease-item {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.08) 0%, rgba(107, 191, 89, 0.08) 100%);
+  padding: 18px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 2px solid rgba(76, 175, 80, 0.15);
+  transition: all 0.3s ease;
+}
+
+.disease-item:hover {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.12) 0%, rgba(107, 191, 89, 0.12) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
+}
+
+.disease-item .label {
+  color: #4caf50;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.disease-item .value {
+  color: #2e7d32;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.recommendations {
+  margin-top: 30px;
+  border-top: 3px solid #4caf50;
+  padding-top: 20px;
+}
+
+.recommendations h4 {
+  font-size: 18px;
+  color: #2e7d32;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.rec-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, rgba(76, 175, 80, 0.1) 0%, transparent 100%);
+  border-left: 4px solid #4caf50;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.rec-item:hover {
+  background: linear-gradient(90deg, rgba(76, 175, 80, 0.15) 0%, transparent 100%);
+  transform: translateX(4px);
+}
+
+.rec-item span:first-child {
+  font-size: 22px;
+  min-width: 30px;
+  text-align: center;
+}
+
+.rec-item span:nth-child(2) {
+  flex: 1;
+  color: #333;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.rec-item .dosage {
+  background: #4caf50;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.disease-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 28px;
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.08) 0%, transparent 100%);
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 5px solid #4caf50;
+}
+
+.image-upload {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  flex: 1;
+  min-width: 200px;
+}
+
+.image-upload input {
+  padding: 12px 14px;
+  border: 2px dashed #4caf50;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.05) 0%, transparent 100%);
+  transition: all 0.3s ease;
+  flex: 1;
+  min-width: 150px;
+}
+
+.image-upload input:hover {
+  border-color: #2e7d32;
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, transparent 100%);
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.15);
+}
+
+.image-upload input:focus {
+  outline: none;
+  border-color: #2e7d32;
+  box-shadow: 0 0 12px rgba(76, 175, 80, 0.3);
+}
+
+/* ========== MARKET ========== */
+.market-tab {
+  background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border: 2px solid rgba(76, 175, 80, 0.15);
+}
+
+.market-tab h2 {
+  color: #2e7d32;
+  font-size: 32px;
+  margin-bottom: 28px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 3px solid #4caf50;
+  padding-bottom: 12px;
+}
+
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.market-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f4f0 100%);
+  padding: 28px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+  transition: all 0.3s ease;
+  border: 2px solid rgba(76, 175, 80, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.market-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #4caf50 0%, #2e7d32 100%);
+}
+
+.market-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(76, 175, 80, 0.25);
+  border-color: rgba(76, 175, 80, 0.25);
+}
+
+.market-card h4 {
+  font-size: 24px;
+  color: #2e7d32;
+  margin-bottom: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
+}
+
+.market-card .price {
+  font-size: 32px;
+  font-weight: bold;
+  color: #4caf50;
+  background: rgba(76, 175, 80, 0.1);
+  padding: 14px;
+  border-radius: 8px;
+  border: 2px solid #4caf50;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: auto;
+}
+
+.footer p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .tabs {
+    flex-direction: column;
+  }
+
+  .tab {
+    width: 100%;
+    text-align: center;
+  }
+
+  .weather-grid,
+  .disease-grid,
+  .market-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+
+  .input-field {
+    width: 100%;
+  }
+
+  .tab-content {
+    padding: 20px;
+  }
+
+  .auth-card {
+    padding: 25px;
+  }
+}
