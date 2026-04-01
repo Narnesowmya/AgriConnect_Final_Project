@@ -1,22 +1,47 @@
 # Dependencies
 node_modules/
+.npm
+package-lock.json
+yarn.lock
 /.pnp
 .pnp.js
+
+# Environment variables (NEVER commit these!)
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Frontend/Backend builds
+/build
+/dist
+.cache/
 
 # Testing
 /coverage
 
-# Production
-/build
-/dist
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
 
-# Misc
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# OS
 .DS_Store
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+Thumbs.db
+
+# Database
+*.sqlite
+*.db
+
+# Uploads
+uploads/
+backend/uploads/
 
 npm-debug.log*
 yarn-debug.log*

@@ -9,6 +9,7 @@ const multer = require('multer');
 const sharp = require('sharp');
 const fs = require('fs');
 const path = require('path');
+const cron = require('node-cron');
 
 dotenv.config();
 const app = express();
@@ -327,11 +328,117 @@ const diseaseData = {
 };
 
 // ================= MARKET DATA =================
-const marketData = [
-  { crop: "Rice", price: "₹2200 / quintal" },
-  { crop: "Cotton", price: "₹6400 / quintal" },
-  { crop: "Tomato", price: "₹1800 / quintal" }
+let marketData = [
+  { crop: "Rice", price: "₹2300 / quintal" },
+  { crop: "Wheat", price: "₹2400 / quintal" },
+  { crop: "Cotton", price: "₹6500 / quintal" },
+  { crop: "Tomato", price: "₹1600 / quintal" },
+  { crop: "Potato", price: "₹1700 / quintal" },
+  { crop: "Onion", price: "₹2200 / quintal" },
+  { crop: "Maize", price: "₹1900 / quintal" },
+  { crop: "Soybean", price: "₹4200 / quintal" },
+  { crop: "Groundnut", price: "₹5200 / quintal" },
+  { crop: "Mustard", price: "₹4800 / quintal" }
 ];
+
+let marketLastUpdated = null;
+
+function parseNumber(value) {
+  if (value === null || value === undefined) return 0;
+  const cleaned = String(value).replace(/,/g, '').trim();
+  const num = Number(cleaned);
+  return Number.isFinite(num) ? num : 0;
+}
+
+function getCropName(record) {
+  return (
+    record.commodity ||
+    record.Commodity ||
+    record.crop ||
+    record.Crop ||
+    ''
+  ).toString().trim();
+}
+
+function getPriceValue(record) {
+  return (
+    parseNumber(record.modal_price) ||
+    parseNumber(record.Modal_x0020_Price) ||
+    parseNumber(record.max_price) ||
+    parseNumber(record.Max_x0020_Price) ||
+    parseNumber(record.price)
+  );
+}
+
+// Fetch prices from Agmarknet API (Indian Government Agricultural Market Data)
+async function updateMarketPrices() {
+  try {
+    // When no API key is present, API will require auth but app gracefully falls back to cached prices
+    // To enable live Agmarknet prices: get free key from https://data.gov.in/resource/9ef84268-d588-465a-a5c0-3b41e934cccb
+    // and set DATA_GOV_API_KEY in .env
+    const params = new URLSearchParams({
+      format: 'json',
+      limit: '1000'
+    });
+
+    if (process.env.DATA_GOV_API_KEY) {
+      params.set('api-key', process.env.DATA_GOV_API_KEY);
+    }
+
+    const agmarknetUrl = `https://api.data.gov.in/resource/9ef84268-d588-465a-a5c0-3b41e934cccb?${params.toString()}`;
+    
+    const response = await axios.get(agmarknetUrl, { timeout: 5000 });
+    
+    if (response.data && response.data.records && response.data.records.length > 0) {
+      const cropMap = new Map();
+      
+      response.data.records.forEach(record => {
+        const cropName = getCropName(record);
+        const price = getPriceValue(record);
+        
+        if (cropName && price > 0) {
+          const key = cropName.toLowerCase();
+          const existing = cropMap.get(key) || { crop: cropName, total: 0, count: 0 };
+          existing.total += price;
+          existing.count += 1;
+          // Keep first-seen display casing for readability.
+          if (!existing.crop) existing.crop = cropName;
+          cropMap.set(key, existing);
+        }
+      });
+      
+      // Replace with all available crops from API, using modal/average price per crop.
+      const updated = Array.from(cropMap.values())
+        .map(item => {
+          const avgPrice = Math.round(item.total / item.count);
+          return {
+            crop: item.crop,
+            price: `₹${avgPrice} / quintal`
+          };
+        })
+        .sort((a, b) => a.crop.localeCompare(b.crop));
+
+      if (updated.length > 0) {
+        marketData = updated;
+        marketLastUpdated = new Date().toISOString();
+      }
+      
+      console.log(`✅ Market prices updated from Agmarknet API (${marketData.length} crops)`);
+    }
+  } catch (err) {
+    console.log('⚠️ Agmarknet API error, using cached prices:', err.message);
+    // Continue with cached/default prices
+  }
+}
+
+// Update prices on startup
+updateMarketPrices();
+
+// Schedule daily price update at 6 AM IST (12:30 AM UTC)
+cron.schedule('30 12 * * *', () => {
+  console.log('📊 Scheduled market price update started...');
+  updateMarketPrices();
+});
 
 // ================= AUTH ROUTES =================
 app.post("/signup", async (req, res) => {
@@ -659,14 +766,7 @@ app.post('/disease/upload', upload.single('image'), async (req, res) => {
 
 // ================= MARKET ROUTE =================
 app.get("/market", (req, res) => {
-    // Add some random variation to simulate real-time prices
-    const variedData = marketData.map(item => {
-        const basePrice = parseInt(item.price.replace(/[^\d]/g, ''));
-        const variation = (Math.random() - 0.5) * 200; // ±100 variation
-        const newPrice = Math.max(1000, basePrice + variation); // min 1000
-        return { ...item, price: `₹${Math.round(newPrice)} / quintal` };
-    });
-    res.json(variedData);
+    res.json(marketData);
 });
 
 const PORT = process.env.PORT || 5000;
